@@ -15,3 +15,17 @@
 Проект находится в активной разработке и открыт для контрибьюторов — см. [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 
+## Пример использования
+
+### Запуск из командной строки
+
+```bash
+# Клонировать репозиторий
+git clone https://github.com/your-username/your-project.git
+cd your-project
+
+# Собрать бинарник
+go build -o myapp ./cmd/app
+
+# Запустить с параметрами
+./myapp --input data.log --output result.json
