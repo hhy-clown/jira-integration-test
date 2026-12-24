@@ -1,0 +1,33 @@
+name: Lint
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  gofmt:
+    name: Проверка форматирования (gofmt)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Check gofmt
+        run: |
+          output=$(gofmt -l .)
+          if [ -n "$output" ]; then
+            echo "❌ Обнаружены файлы, не прошедшие форматирование gofmt:"
+            echo "$output"
+            echo ""
+            echo "Запустите локально: gofmt -w ."
+            exit 1
+          fi
+          echo "✅ Все файлы отформатированы корректно."
